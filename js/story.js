@@ -17,8 +17,8 @@ const RULE = (n, a, b) => ({ rule: n, a, b });
 export const SCENE = {
   intro: [
     { m: 'menu', dark: 1, x: 'bell', t: 2.4, title: 'Vesperia' },
-    N('Undici anni fa la luna si è messa davanti al sole. E non se n’è più andata.', { cam: { p: [2, 26, 60], l: [6, 46, 330], p2: [0, 12, 40], l2: [6, 60, 330], d: 11, fov: 52 } }),
-    N('Da allora a Vesperia non invecchia nessuno. L’orologio del campanile segna sempre lo stesso minuto. Le undici e cinquantanove.', { cam: { p: [4, 66, 262], l: [8, 90, 330], p2: [6, 78, 280], l2: [8, 90, 330], d: 10, fov: 42 }, x: 'tick' }),
+    N('Undici anni fa la luna si è messa davanti al sole. E non se n’è più andata.', { cam: { p: [0, 24, 30], l: [0, 66, 330], p2: [0, 9, 14], l2: [0, 78, 330], d: 11, fov: 38 } }),
+    N('Da allora a Vesperia non invecchia nessuno. L’orologio del campanile segna sempre lo stesso minuto. Le undici e cinquantanove.', { cam: { p: [-9, 72, 236], l: [0, 84, 330], p2: [-3, 80, 252], l2: [0, 90, 330], d: 10, fov: 40 }, x: 'tick' }),
     N('E quando la campana suona, dalla nebbia escono i Muti.', { cam: { p: [0, .5, 18], l: [0, 1.8, 40], p2: [0, .7, 24], l2: [0, 1.9, 40], d: 8, fov: 44 }, do: G => { G.actor('m1', 'muto', -1.6, 34, Math.PI, 'muto'); G.actor('m2', 'muto', 1.2, 38, Math.PI, 'muto'); G.actor('m3', 'muto', -.2, 46, Math.PI, 'muto', 1.3); }, x: 'bell' }),
     { do: G => { ['m1', 'm2', 'm3'].forEach(k => G.drop(k)); G.actor('teo', 'teo', 0, -8, 0, 'chino'); G.actor('yun', 'yun', 1.5, -6.4, Math.PI + .7, 'fermo'); }, cam: { p: [-3.4, 1.0, -4.6], l: [.4, 1.1, -7.4], p2: [-2.8, 1.2, -4.8], l2: [.5, 1.2, -7.3], d: 20, fov: 38 }, t: .6, flash: 1 },
     D('yun', 'Teo. Svegliati. Stanno suonando.', { p: [P('yun', { x: .5 })] }),

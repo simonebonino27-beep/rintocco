@@ -3,8 +3,12 @@
 <meta name="claude:search" content="Rintocco è un gioco d'azione 3D cinematografico in italiano, da giocare dal telefono in orizzontale. Si esplora una città gotica sotto un'eclissi, si entra nelle case, si parla con gli abitanti e si combatte con spada, salto e combo nei panni di Teo e di un uomo squalo. Sei capitoli, boss, missioni, dialoghi con volti 3D che parlano, scelte e tre finali. Dark fantasy realistico.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050205"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050205">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
 <style>@font-face{font-family:'Zen Antique';src:url(font/zen-antique-latin-400-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Barlow Condensed';font-weight:400;src:url(font/barlow-condensed-latin-400-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Barlow Condensed';font-weight:500;src:url(font/barlow-condensed-latin-500-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(font/barlow-condensed-latin-600-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(font/barlow-condensed-latin-700-normal.woff2) format('woff2');font-display:swap}
+
 :root{--red:#ff3148;--bone:#f3ece6;--gold:#ffcf7a;--ui:'Barlow Condensed','Arial Narrow',sans-serif;--ti:'Zen Antique',Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#050205;color:var(--bone);font:500 18px/1.35 var(--ui);touch-action:none;overscroll-behavior:none}
@@ -48,6 +52,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @keyframes pu{50%{box-shadow:0 0 26px 8px rgba(255,49,72,.7)}}
 #qte{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px;display:grid;place-items:center;font:400 24px var(--ti);text-shadow:0 0 10px #000}#qte::before{content:'';position:absolute;inset:22%;border-radius:50%;border:4px solid #fff;box-shadow:0 0 20px var(--red),inset 0 0 20px var(--red)}#qte i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold)}
 #combo{position:absolute;right:7%;top:30%;font:400 44px/1 var(--ti);text-align:right;opacity:0;text-shadow:0 2px 14px #000}#combo small{display:block;font:600 16px var(--ui)}
+/* inventario */
+#inv{display:grid;grid-template-columns:minmax(196px,27%) 1fr minmax(260px,36%);z-index:7;pointer-events:auto}#inv .sx,#inv .dx{display:flex;flex-direction:column;min-height:0;background:rgba(7,3,8,.66);padding:10px 12px}#inv .sx{padding-left:max(14px,env(safe-area-inset-left));overflow-y:auto;gap:3px}#inv .dx{padding-right:max(14px,env(safe-area-inset-right))}
+#inv .tab{display:flex;gap:4px;margin-bottom:5px}#inv .tab button{flex:1;min-height:38px;font:400 18px var(--ti);opacity:.6;border-bottom:2px solid transparent}#inv .tab button.on{opacity:1;border-color:var(--red)}
+#inv .slot{display:flex;align-items:center;gap:9px;min-height:43px;text-align:left;padding:2px 7px;border-radius:4px}#inv .slot.on{background:rgba(243,236,230,.13)}#inv .ic{width:27px;height:27px;flex:none}#inv .ic svg{width:100%;height:100%}#inv .tx{min-width:0;line-height:1.12}#inv .tx small{display:block;font-size:13px;color:#a8999f}#inv .tx span{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inv .hd{display:flex;align-items:center;gap:10px;margin-bottom:7px}#inv .hd>b{font:400 22px var(--ti)}#inv .mm{flex:1;color:var(--gold);font-size:16px}#inv .x{min-height:40px;padding:0 15px;background:var(--red);border-radius:4px;font-weight:700}
+#inv .lista{overflow-y:auto;touch-action:pan-y;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}#inv .carta{position:relative;text-align:left;padding:7px 96px 8px 11px;border-left:3px solid var(--r);background:rgba(243,236,230,.055);border-radius:0 4px 4px 0;flex:none;line-height:1.2}#inv .carta.su{background:rgba(243,236,230,.17)}#inv .carta.no{opacity:.72}#inv .carta .n{font:400 18px/1.15 var(--ti)}#inv .carta .st{font-size:15px;white-space:pre-wrap}#inv .carta .t{font-size:14px;color:#b9aab0}#inv .carta .az{position:absolute;right:9px;top:9px;font-size:14px;font-weight:700}#inv .carta .az.caro{color:#e06a76}
+#inv .giro{position:relative;touch-action:none}#inv .tot{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;background:linear-gradient(transparent,rgba(5,2,6,.9) 34%);display:flex;flex-wrap:wrap;justify-content:center;gap:1px 13px;pointer-events:none;text-align:center;text-shadow:0 1px 6px #000,0 0 2px #000}#inv .tot small{display:block;font-size:13px;color:#cdbfc4;line-height:1}#inv .tot b{font-size:17px;line-height:1.15}#stage:has(#inv:not([hidden])) #hud,#stage:has(#inv:not([hidden])) #sub{visibility:hidden}@media(max-width:860px),(max-height:400px){#inv .tot{gap:1px 9px}#inv .tot small{font-size:12px}#inv .tot b{font-size:15px}#inv .slot{min-height:40px}}#inv .bon{flex-basis:100%;font-size:14px;color:var(--gold)}
 /* menu */
 .menu{display:flex;flex-direction:column;justify-content:center;padding:0 max(6%,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(5,2,5,.86),rgba(5,2,5,.35) 52%,transparent 72%)}
 .menu h1{font:400 clamp(44px,17vmin,132px)/1 var(--ti);margin:0 0 .06em;text-shadow:0 0 40px rgba(255,49,72,.45)}.menu>p{margin:0 0 2vmin;font-size:18px;color:#dccfd0;max-width:26em}
@@ -67,4 +78,5 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <div class="lay" id="dlg" hidden><div id="who"></div><div id="say"></div><button id="skip">Salta scena</button></div><div class="lay" id="rule" hidden></div><div class="lay" id="card"><h2></h2><p></p></div><div class="lay" id="pick" hidden></div>
 <div class="lay menu" id="menu" hidden><h1>Rintocco</h1><p>Ogni volta che muori torni indietro. Qualcun altro no.</p><nav></nav></div><div class="lay pan" id="pan" hidden></div>
 <div class="lay on" id="load"><b>Rintocco</b><div><i></i></div><p>Carico il motore…</p></div></div>
-<script type="module" src="js/game.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
+<script type="module" src="js/game.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
